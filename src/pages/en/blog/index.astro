@@ -20,6 +20,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       </svg>
     </a>
   </div>
+  {posts.length === 0 ? (
+    <p class="pb-24 text-muted">Coming soon.</p>
+  ) : (
   <ul class="max-w-2xl space-y-5 pb-24">
     {posts.map((post) => (
       <li class="flex flex-wrap items-baseline gap-x-5">
@@ -30,4 +33,5 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       </li>
     ))}
   </ul>
+  )}
 </Base>
