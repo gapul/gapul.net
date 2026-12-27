@@ -1,7 +1,7 @@
 # gapul.net
 
 Astro と標準 CSS で作ったブログ付きのポートフォリオサイト。
-Cloudflare Pages でビルド・配信する。デザインは [ghostty.org](https://ghostty.org) 参考のターミナル風。
+静的ビルドは Cloudflare Workers Static Assets で配信する。ターミナル風のデザインは [Ghostty](https://ghostty.org) を参照している。
 
 ## 開発
 
@@ -10,6 +10,7 @@ pnpm install
 pnpm dev        # http://localhost:4321
 pnpm build      # dist/ に静的ビルド
 pnpm preview
+pnpm workers:dev
 ```
 
 ## 構成
@@ -41,7 +42,7 @@ pubDate: 2026-07-08  # 省略時はファイル更新日時(JST)
 
 ```sh
 pnpm publish:obsidian
-git add -A && git commit && git push   # push で自動デプロイ
+git add -A && git commit && git push   # Workers Builds 接続後は main への push で公開
 ```
 
 `publish: true` を外して再実行すると記事は取り下げられる(`source: obsidian` の
@@ -71,11 +72,9 @@ order: 1                  # 省略可(表示順、小さいほど上)
 
 ## コンタクトフォーム
 
-`/contact` のフォーム(全項目必須: なまえ / メール / 件名 / メッセージ)は
-Cloudflare Turnstile で認証し、Pages Functions(`functions/api/contact.js`)が受けて
-**メール送信(Cloudflare Email Service)+ ntfy プッシュ通知**する。
-Tor 出口ノード(国コード T1)からの送信は拒否。
-CF Pages の環境変数に以下が必要:
+日本語と英語のお問い合わせフォームは `POST /api/contact` に送信され、`worker/contact.js` が処理する。送信は Turnstile で検証し、Cloudflare Email Sending と任意の ntfy で配送する。Tor からのアクセスは遮断する。設定は次のリストに示す。
+
+以下のお問い合わせ用ランタイム設定のうち、`PUBLIC_TURNSTILE_SITE_KEY` を除くすべては `cf` デプロイ後も保持されるよう Worker シークレットとして保存してください。ビルド用のサイトキーはビルド変数として設定します。ローカルでのテストには `pnpm workers:dev` と Git 未追跡の `.dev.vars` ファイルを使用します。
 
 - `TURNSTILE_SECRET` — Turnstile のシークレットキー(必須)
 - `PUBLIC_TURNSTILE_SITE_KEY` — Turnstile のサイトキー(ビルド時に埋め込み)
@@ -87,14 +86,23 @@ CF Pages の環境変数に以下が必要:
 メールと ntfy のどちらか片方でも配送できれば成功扱い。
 Turnstile のキーは CF dashboard → Turnstile でウィジェット(ドメイン gapul.net)を
 作って発行する。未設定時はテストキー(常にパス)でビルドされる。
-honeypot(company フィールド)でも bot は成功を装って捨てる。ローカルの `pnpm dev` では
-Functions は動かないので、送信テストはデプロイ後か preview 環境で行う。
+honeypot(company フィールド)でも bot は成功を装って捨てる。
 
 ## デプロイ
 
-`main` への push と `main` 向けのプルリクエストで GitHub Actions のビルド検証が実行されます。ワークフローは Node.js 24 と `package.json` 指定の pnpm を使い、`pnpm install --frozen-lockfile` と `pnpm build` を実行します。本番ビルドに必要な公開サイトキー `PUBLIC_TURNSTILE_SITE_KEY` は、既存の Cloudflare Pages 設定と GitHub Actions の変数に設定しています。
+本番環境は現在 Pages で運用しており、GitHub の認可と apex ドメインの切り替えは未完了です。GitHub Actions では `pnpm workers:build --env production` と `cf` のドライランを実行し、ローカルでの HTTP チェックを行っています。
 
-本番環境は既存の Cloudflare Pages プロジェクト `gapul-net` で運用しており、独自ドメインは `gapul.net` です。Pages の既存 GitHub 連携は再接続時に Cloudflare 8000011 のエラーで停止しているため、自動公開を再開するには Cloudflare Workers & Pages の GitHub App の再認証と Pages への再接続が必要です。再接続までは、既存の Wrangler からの直接アップロードを利用できます。
+### プレビュー環境のデプロイと確認
+
+`pnpm workers:build` に続けて `pnpm exec cf deploy --prebuilt` を実行し、保存済みビルドを workers.dev の `gapul-net-preview` にデプロイする。デプロイ後は `node scripts/check-workers.mjs <URL>` で検証する。フォーム配送のテストにはプレビューのホスト名を許可した別の Turnstile ウィジェットを使い、対応する公開鍵とシークレットを設定する。日英両言語とメール配送をテストする。
+
+### Workers Builds の設定
+
+Workers Builds は GitHub App を使って `gapul/gapul.net` の `main` ブランチを `gapul-net` Worker に接続して構成します。`package.json` で `pnpm 11.9.0` を固定しており、Node 24 を使用したうえでビルド変数に `SKIP_DEPENDENCY_INSTALL=1` と `PUBLIC_TURNSTILE_SITE_KEY` を設定します。ビルドコマンドには `pnpm install --frozen-lockfile && pnpm workers:build --env production`、デプロイコマンドには `pnpm exec cf deploy --prebuilt --mode production` を指定し、ドメイン切り替えの確認が取れてから Git 自動デプロイを有効化してください。なお、ローカル CI ではすでにビルドを検証済みですが、Workers Builds 側の接続は保留中です。
+
+### 本番ドメインの切り替え
+
+切り替えの際は現在の Pages のドメイン設定と DNS レコードを記録したうえで、Pages からドメインを切り離して Workers に接続します。メールの DNS 設定はそのまま維持し、ロールバック用に Pages は残しておきます。
 
 ### 注意: apex ドメイン移行の経緯
 

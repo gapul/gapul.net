@@ -1,8 +1,8 @@
-// お問い合わせフォームの受け口(Cloudflare Pages Functions)
+// お問い合わせフォームの受け口(Cloudflare Workers)
 // Tor遮断 → honeypot → 入力検証 → Turnstile検証 の順で弾き、
 // Cloudflare Email Service でメール送信 + ntfy にプッシュ通知する。
 //
-// 必要な環境変数(CF Pages の Settings → Environment variables):
+// Worker の変数とシークレット:
 //   TURNSTILE_SECRET  Turnstile のシークレットキー(必須)
 //   CF_ACCOUNT_ID     Cloudflare アカウントID(メール送信用)
 //   EMAIL_API_TOKEN   Email Service の送信権限を持つ API トークン
@@ -12,7 +12,7 @@
 //   NTFY_TOKEN        ntfy のアクセストークン(tk_...)
 // メールと ntfy はどちらか片方でも配送できれば成功扱い。
 
-export async function onRequestPost({ request, env }) {
+export async function handleContact(request, env) {
   let back = '/contact/';
   try {
     const referer = new URL(request.headers.get('Referer') || request.url);
@@ -33,7 +33,12 @@ export async function onRequestPost({ request, env }) {
   const contentLength = Number(request.headers.get('Content-Length') || 0);
   if (contentLength > 16_000) return redirect(false);
 
-  const form = await request.formData();
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return redirect(false);
+  }
   back = form.get('back') === '/en/contact/' ? '/en/contact/' : '/contact/';
 
   // Tor 出口ノード(Cloudflare は国コード T1 として渡してくる)は拒否
