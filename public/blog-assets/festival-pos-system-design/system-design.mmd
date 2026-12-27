@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph オフライン時
+        Regi[レジ端末]
+        Kitchen[キッチン端末]
+        Calling[呼び出し端末]
+
+        Regi -- "BLE: 注文送信" --> Kitchen
+        Kitchen -- "BLE: 完了通知" --> Regi
+        Regi -- "BLE: 呼び出し指示" --> Calling
+    end
+
+    subgraph オンライン時
+        Regi -- "HTTP POST" --> GAS[Google Apps Script]
+        GAS --> Sheets[Google Sheets（売上元帳）]
+    end
