@@ -92,8 +92,9 @@ Functions は動かないので、送信テストはデプロイ後か preview �
 
 ## デプロイ
 
-GitHub `gapul/gapul.net` → Cloudflare Pages(build: `pnpm build`, output: `dist`)。
-カスタムドメイン: `gapul.net`(apex)。
+`main` への push と `main` 向けのプルリクエストで GitHub Actions のビルド検証が実行されます。ワークフローは Node.js 24 と `package.json` 指定の pnpm を使い、`pnpm install --frozen-lockfile` と `pnpm build` を実行します。本番ビルドに必要な公開サイトキー `PUBLIC_TURNSTILE_SITE_KEY` は、既存の Cloudflare Pages 設定と GitHub Actions の変数に設定しています。
+
+本番環境は既存の Cloudflare Pages プロジェクト `gapul-net` で運用しており、独自ドメインは `gapul.net` です。Pages の既存 GitHub 連携は再接続時に Cloudflare 8000011 のエラーで停止しているため、自動公開を再開するには Cloudflare Workers & Pages の GitHub App の再認証と Pages への再接続が必要です。再接続までは、既存の Wrangler からの直接アップロードを利用できます。
 
 ### 注意: apex ドメイン移行の経緯
 
