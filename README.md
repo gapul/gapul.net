@@ -1,6 +1,6 @@
 # gapul.net
 
-ポートフォリオサイト。Astro + Tailwind v4 で作った1ページ構成 + ブログ。
+Astro と標準 CSS で作ったブログ付きのポートフォリオサイト。
 Cloudflare Pages でビルド・配信する。デザインは [ghostty.org](https://ghostty.org) 参考のターミナル風。
 
 ## 開発

@@ -13,7 +13,7 @@ const works = (await getCollection('works')).sort(
 ---
 
 {works.length > 0 ? (
-  <ul class="space-y-6 pb-24">
+  <ul>
     {works.map(({ data }) => (
       <li>
         {data.image && (
@@ -24,25 +24,70 @@ const works = (await getCollection('works')).sort(
             alt={data.imageAlt ?? data.title}
             loading="lazy"
             decoding="async"
-            class="mb-3 w-full rounded border border-muted/30"
           />
         )}
         {data.url ?? data.repo ? (
-          <a href={data.url ?? data.repo} target="_blank" rel="noopener" class="hover:text-accent">
+          <a href={data.url ?? data.repo} target="_blank" rel="noopener">
             {data.title}
           </a>
         ) : (
           <span>{data.title}</span>
         )}
-        <p class="mt-1 text-sm leading-relaxed text-muted">
+        <p class="description">
           {locale === 'en' ? (data.descriptionEn ?? data.description) : data.description}
         </p>
         {data.tags.length > 0 && (
-          <p class="mt-1 font-mono text-xs text-muted">{data.tags.join(' · ')}</p>
+          <p class="tags">{data.tags.join(' · ')}</p>
         )}
       </li>
     ))}
   </ul>
 ) : (
-  <p class="pb-24 text-muted">{locale === 'en' ? 'Coming soon.' : '準備中。'}</p>
+  <p class="empty">{locale === 'en' ? 'Coming soon.' : '準備中。'}</p>
 )}
+
+<style>
+  ul,
+  .empty {
+    padding-bottom: 6rem;
+  }
+
+  li + li {
+    margin-top: 1.5rem;
+  }
+
+  img {
+    width: 100%;
+    margin-bottom: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent);
+    border-radius: 0.25rem;
+  }
+
+  .description,
+  .tags,
+  .empty {
+    color: var(--color-muted);
+  }
+
+  .description,
+  .tags {
+    margin-top: 0.25rem;
+  }
+
+  .description {
+    font-size: 0.875rem;
+    line-height: 1.625;
+  }
+
+  .tags {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>

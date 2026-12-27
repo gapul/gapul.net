@@ -1,37 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDateJST } from '../../lib/date';
+import BlogIndex from '../../components/BlogIndex.astro';
 import { STRINGS } from '../../lib/i18n';
-import { RSS } from '../../lib/site';
-import PageTitle from '../../components/PageTitle.astro';
-
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
 ---
 
 <Base lang="ja" title="Blog" description={STRINGS.ja.blogDescription} altHref="/en/blog/">
-  <div class="flex items-baseline gap-5 pt-20 pb-10">
-    <PageTitle title="blog" />
-    <a href={RSS.href} aria-label="RSS" class="text-muted transition-colors hover:text-accent">
-      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
-        <path d={RSS.icon} />
-      </svg>
-    </a>
-  </div>
-  {posts.length === 0 ? (
-    <p class="pb-24 text-muted">準備中。</p>
-  ) : (
-  <ul class="max-w-2xl space-y-5 pb-24">
-    {posts.map((post) => (
-      <li class="flex flex-wrap items-baseline gap-x-5">
-        <time datetime={post.data.pubDate.toISOString()} class="font-mono text-muted">
-          {formatDateJST(post.data.pubDate)}
-        </time>
-        <a href={`/blog/${post.id}/`} class="text-lg font-bold hover:text-accent">{post.data.title}</a>
-      </li>
-    ))}
-  </ul>
-  )}
+  <BlogIndex lang="ja" />
 </Base>

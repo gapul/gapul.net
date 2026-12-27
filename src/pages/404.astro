@@ -3,13 +3,55 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="404">
-  <section class="flex flex-1 flex-col justify-center">
-    <h1 class="font-mono text-[clamp(4rem,15vw,10rem)] leading-none font-bold tracking-tight">
-      404<span class="text-accent">.</span>
+  <section>
+    <h1>
+      404<span>.</span>
     </h1>
-    <p class="mt-8 text-muted">ページが見つかりませんでした。 / Page not found.</p>
-    <p class="mt-10">
-      <a href="/" class="text-lg font-bold hover:text-accent">Home →</a>
+    <p class="message">ページが見つかりませんでした。 / Page not found.</p>
+    <p class="home-link">
+      <a href="/">Home →</a>
     </p>
   </section>
 </Base>
+
+<style>
+  section {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  h1 span {
+    color: var(--color-accent);
+  }
+
+  .message {
+    margin-top: 2rem;
+    color: var(--color-muted);
+  }
+
+  .home-link {
+    margin-top: 2.5rem;
+  }
+
+  a {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>

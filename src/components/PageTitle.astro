@@ -7,6 +7,35 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<h1 class="font-mono text-4xl font-bold tracking-tight sm:text-5xl">
-  {title}<span class="text-accent">.</span>
-</h1>
+<div class="heading">
+  <h1>{title}<span>.</span></h1>
+  <slot />
+</div>
+
+<style>
+  .heading {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 5rem 2.5rem;
+  }
+
+  h1 {
+    font-family: var(--font-mono);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 2.5rem;
+  }
+
+  span {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 40rem) {
+    h1 {
+      font-size: 3rem;
+      line-height: 1;
+    }
+  }
+</style>

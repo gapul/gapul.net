@@ -12,61 +12,57 @@ const back = locale === 'en' ? '/en/contact/' : '/contact/';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 ---
 
-<p class="max-w-md leading-relaxed text-muted">{t.contactLead}</p>
+<p class="lead">{t.contactLead}</p>
 
-<p id="form-sent" role="status" tabindex="-1" hidden class="mt-8 max-w-md text-accent outline-none">{t.contactSent}</p>
-<p id="form-error" role="alert" tabindex="-1" hidden class="mt-8 max-w-md text-red-400 outline-none">{t.contactError}</p>
+<p id="form-sent" role="status" tabindex="-1" hidden class="notice">{t.contactSent}</p>
+<p id="form-error" role="alert" tabindex="-1" hidden class="notice">{t.contactError}</p>
 
-<form id="contact-form" method="post" action="/api/contact" class="mt-10 max-w-md space-y-8 pb-24">
+<form id="contact-form" method="post" action="/api/contact">
   <input type="hidden" name="back" value={back} />
   <!-- honeypot(botよけ)。人間には見えない -->
-  <p class="hidden" aria-hidden="true">
+  <p hidden aria-hidden="true">
     <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
   </p>
 
-  <label class="block">
-    <span class="font-mono text-xs text-muted">{t.contactName}</span>
+  <label>
+    <span>{t.contactName}</span>
     <input
       name="name"
       type="text"
       required
       autocomplete="name"
       maxlength="200"
-      class="mt-2 w-full border-b border-line bg-transparent pb-2 outline-none focus:border-accent"
     />
   </label>
 
-  <label class="block">
-    <span class="font-mono text-xs text-muted">{t.contactEmail}</span>
+  <label>
+    <span>{t.contactEmail}</span>
     <input
       name="email"
       type="email"
       required
       autocomplete="email"
       maxlength="200"
-      class="mt-2 w-full border-b border-line bg-transparent pb-2 outline-none focus:border-accent"
     />
   </label>
 
-  <label class="block">
-    <span class="font-mono text-xs text-muted">{t.contactSubject}</span>
+  <label>
+    <span>{t.contactSubject}</span>
     <input
       name="subject"
       type="text"
       required
       maxlength="200"
-      class="mt-2 w-full border-b border-line bg-transparent pb-2 outline-none focus:border-accent"
     />
   </label>
 
-  <label class="block">
-    <span class="font-mono text-xs text-muted">{t.contactMessage}</span>
+  <label>
+    <span>{t.contactMessage}</span>
     <textarea
       name="message"
       required
       rows="6"
-      maxlength="5000"
-      class="mt-2 w-full resize-y border-b border-line bg-transparent pb-2 outline-none focus:border-accent"></textarea>
+      maxlength="5000"></textarea>
   </label>
 
   <div
@@ -79,9 +75,96 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
   <button
     id="contact-submit"
     type="submit"
-    data-sending-label={t.contactSending}
-    class="font-mono hover:text-accent disabled:cursor-wait disabled:opacity-50">{t.contactSend}</button>
+    data-sending-label={t.contactSending}>{t.contactSend}</button>
 </form>
+
+<style>
+  .lead,
+  .notice,
+  form {
+    max-width: 28rem;
+  }
+
+  .lead {
+    color: var(--color-muted);
+    line-height: 1.625;
+  }
+
+  .notice {
+    margin-top: 2rem;
+    color: var(--color-accent);
+    outline: none;
+  }
+
+  #form-error {
+    color: oklch(70.4% 0.191 22.216);
+  }
+
+  form {
+    margin-top: 2.5rem;
+    padding-bottom: 6rem;
+  }
+
+  label {
+    display: block;
+  }
+
+  form > label,
+  .cf-turnstile {
+    margin-bottom: 2rem;
+  }
+
+  label span {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  input,
+  textarea,
+  button {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  label > input,
+  textarea {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid currentColor;
+    outline: none;
+  }
+
+  label > input:focus,
+  textarea:focus {
+    border-color: var(--color-accent);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button {
+    font-family: var(--font-mono);
+  }
+
+  button:disabled {
+    cursor: wait;
+    opacity: 0.5;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>
 
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 

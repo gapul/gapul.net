@@ -16,22 +16,16 @@ const nav = [
 ];
 ---
 
-<section class="relative flex flex-1 flex-col pt-10 sm:pt-14">
-  <!-- 右端の縦書きタグライン -->
-  <p class="tagline absolute top-10 right-0 hidden text-sm text-muted sm:block">
-    {t.tagline}
-  </p>
+<section>
+  <p class="tagline">{t.tagline}</p>
 
-  <!-- スマホでは縦書きタグラインが出ないので横書きで表示 -->
-  <p class="mb-6 text-sm text-muted sm:hidden">{t.tagline}</p>
+  <p class="intro">{t.intro}</p>
 
-  <p class="max-w-md text-lg leading-relaxed">{t.intro}</p>
-
-  <nav class="mt-14 space-y-4">
+  <nav class="actions">
     {nav.map((item) => (
       <p>
-        <span class="mr-4 font-mono text-xs text-muted">{item.index}</span>
-        <a href={item.href} class="text-lg font-bold hover:text-accent">{item.label} →</a>
+        <span>{item.index}</span>
+        <a href={item.href}>{item.label} →</a>
       </p>
     ))}
   </nav>
@@ -39,12 +33,12 @@ const nav = [
   <a
     href={`https://keyoxide.org/${FINGERPRINT}`}
     rel="noopener"
-    class="mt-6 block font-mono text-xs break-all text-muted hover:text-accent"
+    class="fingerprint"
   >
     {fingerprintGroups()}
   </a>
 
-  <ul class="mt-auto mb-8 ml-auto flex gap-6 pt-14 sm:absolute sm:right-0 sm:bottom-8 sm:mb-0 sm:pt-0">
+  <ul class="profile-links">
     {LINKS.map((link) => (
       <li>
         <a
@@ -52,9 +46,8 @@ const nav = [
           target={link.href.startsWith('http') ? '_blank' : undefined}
           rel={link.href.startsWith('http') ? 'noopener me' : undefined}
           aria-label={link.label}
-          class="block text-muted transition-colors hover:text-accent"
         >
-          <svg viewBox={link.viewBox} class="h-5 w-5 fill-current" aria-hidden="true">
+          <svg viewBox={link.viewBox} aria-hidden="true">
             <path d={link.icon} />
           </svg>
         </a>
@@ -62,18 +55,139 @@ const nav = [
     ))}
   </ul>
 
-  <h1 class="order-first mb-8 pt-2 font-mono text-[clamp(3rem,min(17vw,25vh),15rem)] leading-[1.1] font-bold tracking-tight whitespace-nowrap sm:order-none sm:mt-auto sm:mb-14 sm:pt-10">
-    gapul<span class="text-accent">.</span>
+  <h1>
+    gapul<span>.</span>
   </h1>
 </section>
 
 <style>
-  /* 日本語の縦組み。句読点の縦書きグリフ(vert)を持つ和文フォントで組む */
+  section {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 2.5rem;
+  }
+
   .tagline {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    font-family: var(--font-sans);
-    letter-spacing: 0.25em;
-    font-feature-settings: 'vert' 1;
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .intro {
+    max-width: 28rem;
+    font-size: 1.125rem;
+    line-height: 1.625;
+  }
+
+  .actions {
+    margin-top: 3.5rem;
+  }
+
+  .actions p + p {
+    margin-top: 1rem;
+  }
+
+  .actions span,
+  .fingerprint {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .actions span {
+    margin-right: 1rem;
+  }
+
+  .actions a {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+  }
+
+  .fingerprint {
+    display: block;
+    margin-top: 1.5rem;
+    word-break: break-all;
+  }
+
+  .profile-links {
+    display: flex;
+    gap: 1.5rem;
+    margin: auto 0 2rem auto;
+    padding-top: 3.5rem;
+  }
+
+  .profile-links a {
+    display: block;
+    color: var(--color-muted);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .profile-links svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+  }
+
+  h1 {
+    order: -1;
+    margin-bottom: 2rem;
+    padding-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: clamp(3rem, min(17vw, 25vh), 15rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  h1 span {
+    color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    .actions a:hover,
+    .fingerprint:hover,
+    .profile-links a:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    section {
+      padding-top: 3.5rem;
+    }
+
+    /* 日本語の縦組み。句読点には縦書き用の字形を使う。 */
+    .tagline {
+      position: absolute;
+      top: 2.5rem;
+      right: 0;
+      margin-bottom: 0;
+      font-family: var(--font-sans);
+      letter-spacing: 0.25em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-feature-settings: 'vert' 1;
+    }
+
+    .profile-links {
+      position: absolute;
+      right: 0;
+      bottom: 2rem;
+      margin-bottom: 0;
+      padding-top: 0;
+    }
+
+    h1 {
+      order: 0;
+      margin-top: auto;
+      margin-bottom: 3.5rem;
+      padding-top: 2.5rem;
+    }
   }
 </style>

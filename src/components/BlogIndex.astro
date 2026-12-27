@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PageTitle from './PageTitle.astro';
+import { formatDateJST } from '../lib/date';
+import type { Locale } from '../lib/i18n';
+import { RSS } from '../lib/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<PageTitle title="blog">
+  <a href={RSS.href} aria-label="RSS" class="rss">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d={RSS.icon} />
+    </svg>
+  </a>
+</PageTitle>
+{posts.length === 0 ? (
+  <p>{lang === 'en' ? 'Coming soon.' : '準備中。'}</p>
+) : (
+  <ul class="page-column">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDateJST(post.data.pubDate)}</time>
+        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .rss, p, time {
+    color: var(--color-muted);
+  }
+
+  .rss {
+    transition: color 150ms;
+  }
+
+  .rss svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+  }
+
+  p, ul {
+    padding-bottom: 6rem;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.25rem;
+  }
+
+  li + li {
+    margin-top: 1.25rem;
+  }
+
+  time {
+    font-family: var(--font-mono);
+  }
+
+  li a {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>
