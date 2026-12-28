@@ -5,9 +5,5 @@ descriptionEn: "Joint research comparing when tin deposited using copper grows a
 tags: [Materials Science, Research]
 url: https://doi.org/10.2320/materia.61.292
 image: ../../assets/works/tin-deposition.webp
-imageAlt: "スズがデンドライトまたはめっきとして析出する際の電流の時間変化を比較したグラフ"
-imageCredit:
-  ja: "出典：山﨑英磨・川嶋結己「銅を介したスズの析出」まてりあ, Vol. 61, No. 5, p. 292, Fig. 2 (2022)"
-  en: 'Source: 山﨑英磨・川嶋結己, "銅を介したスズの析出," Materia Japan, Vol. 61, No. 5, p. 292, Fig. 2 (2022)'
-  url: https://doi.org/10.2320/materia.61.292
+imageAlt: "四角い金属片の周囲に樹枝状の金属結晶が広がる実験写真"
 order: 4
