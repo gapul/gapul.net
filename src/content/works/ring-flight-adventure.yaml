@@ -1,4 +1,5 @@
 title: Ring Flight Adventure
+date: "2024-11"
 description: "ほうきに乗って島と島の間を飛び、リングをくぐるMeta Quest向けのVRゲームです。効果音の選定と組み込み、乗り物の3Dモデルの導入、さらに円周移動とサイン波による上下動を組み合わせて障害物を回避するスクリプトの実装を担当しました。"
 descriptionEn: "A VR game for Meta Quest where players ride a broom between islands and fly through rings. I selected and integrated the sound effects, imported the vehicle's 3D model, and implemented a script that combines circular motion with sine-wave vertical movement to avoid obstacles."
 tags: [Unity, C#, VR, Meta Quest]

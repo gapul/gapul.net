@@ -1,4 +1,5 @@
 title: Buckshot Roulette VR
+date: "2024"
 description: "市販ゲーム「Buckshot Roulette」をUnityでVR向けに再現した作品です。手番やHP、装弾管理、アイテムといったゲーム進行ロジックをC#で実装してパラメータ化したほか、BGMと効果音の組み込みも担当しました。"
 descriptionEn: "A VR recreation of the commercial game Buckshot Roulette built in Unity. I implemented and parameterized the game progression logic in C#, covering turns, HP, shell management, and items, and also integrated the BGM and sound effects."
 tags: [Unity, C#, VR]
