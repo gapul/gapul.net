@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { STRINGS, type Locale } from '../lib/i18n';
+import { workPath } from '../lib/works';
+import WorkContent from './WorkContent.astro';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  locale: Locale;
+}
+
+const { work, locale } = Astro.props;
+const { data } = work;
+const description = locale === 'en' ? (data.descriptionEn ?? data.description) : data.description;
+const altLocale = locale === 'en' ? 'ja' : 'en';
+const source = data.url ?? data.repo;
+const strings = STRINGS[locale];
+---
+
+<Base
+  lang={locale}
+  title={data.title}
+  description={description}
+  ogImage={data.image}
+  altHref={workPath(altLocale, work.id)}
+>
+  <article class="page-column">
+    <p class="back"><a href={workPath(locale)}>← {strings.workBack}</a></p>
+    <WorkContent work={work} locale={locale} detail />
+    {source && (
+      <p class="source">
+        <a href={source} target="_blank" rel="noopener">{strings.workSource} ↗</a>
+      </p>
+    )}
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-block: 5rem 6rem;
+  }
+
+  .back {
+    margin-bottom: 1.75rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .source {
+    margin-top: 1.25rem;
+  }
+
+  .source a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>

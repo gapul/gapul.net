@@ -1,0 +1,9 @@
+---
+import WorkPage from '../../../components/WorkPage.astro';
+import { getWorkStaticPaths } from '../../../lib/works';
+
+export const getStaticPaths = getWorkStaticPaths;
+const { work } = Astro.props;
+---
+
+<WorkPage work={work} locale="en" />

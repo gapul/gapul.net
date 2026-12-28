@@ -8,6 +8,8 @@ export const STRINGS = {
     intro:
       '自分のパソコンの環境構築に人生を費しています。その副産物として、ツールやゲーム、ハードウェアなどを作成しています。',
     blogDescription: 'gapul のブログ',
+    workBack: '作品一覧に戻る',
+    workSource: 'ソース・資料',
     contactLead: '仕事の相談、作品の感想、なんでもどうぞ。',
     contactName: 'なまえ',
     contactEmail: 'メールアドレス',
@@ -24,6 +26,8 @@ export const STRINGS = {
     intro:
       'I spend my life perfecting my computer setup. Tools, games, and hardware come out as byproducts.',
     blogDescription: "gapul's blog",
+    workBack: 'Back to works',
+    workSource: 'Project source',
     contactLead: 'Work inquiries, feedback, anything welcome.',
     contactName: 'Name',
     contactEmail: 'Email',
