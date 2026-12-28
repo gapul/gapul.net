@@ -30,6 +30,10 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: |
           test -n "$PUBLIC_TURNSTILE_SITE_KEY"
+          pnpm_shims=$(mktemp -d)
+          trap 'rm -rf "$pnpm_shims"' EXIT
+          corepack enable --install-directory "$pnpm_shims" pnpm
+          export PATH="$pnpm_shims:$PATH"
           corepack pnpm install --frozen-lockfile
           corepack pnpm workers:build --env production
           corepack pnpm exec cf deploy --prebuilt --dry-run --mode production
