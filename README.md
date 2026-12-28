@@ -42,7 +42,7 @@ pubDate: 2026-07-08  # 省略時はファイル更新日時(JST)
 
 ```sh
 pnpm publish:obsidian
-git add -A && git commit && git push   # Workers Builds 接続後は main への push で公開
+git add -A && git commit && git push
 ```
 
 `publish: true` を外して再実行すると記事は取り下げられる(`source: obsidian` の
@@ -90,19 +90,23 @@ honeypot(company フィールド)でも bot は成功を装って捨てる。
 
 ## デプロイ
 
-本番環境は現在 Pages で運用しており、GitHub の認可と apex ドメインの切り替えは未完了です。GitHub Actions では `pnpm workers:build --env production` と `cf` のドライランを実行し、ローカルでの HTTP チェックを行っています。
+ソースコードは https://git.gapul.net/gapul/gapul.net で管理しています。Forgejo Actions が Node 24 とリポジトリ固定の pnpm でビルドと Worker ルート検証を実行し、`main` ブランチでは `PRODUCTION_DEPLOY_ENABLED` が `true` の場合のみ本番デプロイします。デプロイには `cf` の Worker バージョンを使用し、DNS は Cloudflare で管理します。
 
-### プレビュー環境のデプロイと確認
+### Forgejo Actions 設定
+- **Variables**: `PUBLIC_TURNSTILE_SITE_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `PRODUCTION_DEPLOY_ENABLED`
+- **Secrets**: `CLOUDFLARE_API_TOKEN`（Cloudflare API トークン）
 
-`pnpm workers:build` に続けて `pnpm exec cf deploy --prebuilt` を実行し、保存済みビルドを workers.dev の `gapul-net-preview` にデプロイする。デプロイ後は `node scripts/check-workers.mjs <URL>` で検証する。フォーム配送のテストにはプレビューのホスト名を許可した別の Turnstile ウィジェットを使い、対応する公開鍵とシークレットを設定する。日英両言語とメール配送をテストする。
+### プレビュー
+プレビュー環境は `workers.dev` 上の `gapul-net-preview` を使用します。
+```sh
+pnpm workers:build
+pnpm exec cf deploy --prebuilt
+```
 
-### Workers Builds の設定
-
-Workers Builds は GitHub App を使って `gapul/gapul.net` の `main` ブランチを `gapul-net` Worker に接続して構成します。`package.json` で `pnpm 11.9.0` を固定しており、Node 24 を使用したうえでビルド変数に `SKIP_DEPENDENCY_INSTALL=1` と `PUBLIC_TURNSTILE_SITE_KEY` を設定します。ビルドコマンドには `pnpm install --frozen-lockfile && pnpm workers:build --env production`、デプロイコマンドには `pnpm exec cf deploy --prebuilt --mode production` を指定し、ドメイン切り替えの確認が取れてから Git 自動デプロイを有効化してください。なお、ローカル CI ではすでにビルドを検証済みですが、Workers Builds 側の接続は保留中です。
-
-### 本番ドメインの切り替え
-
-切り替えの際は現在の Pages のドメイン設定と DNS レコードを記録したうえで、Pages からドメインを切り離して Workers に接続します。メールの DNS 設定はそのまま維持し、ロールバック用に Pages は残しておきます。
+### 動作確認
+```sh
+node scripts/check-workers.mjs <URL>
+```
 
 ### 注意: apex ドメイン移行の経緯
 
