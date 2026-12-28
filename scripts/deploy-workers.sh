@@ -25,14 +25,24 @@ previous=$(cf workers deployments list --worker gapul-net --per-page 1 | node -p
   versions[0].version_id
 ')
 
-upload_log=$(mktemp)
-trap 'rm -f "$upload_log"' EXIT
+deploy_logs=$(mktemp -d)
+trap 'rm -rf "$deploy_logs"' EXIT
+upload_log="$deploy_logs/upload"
+smoke_log="$deploy_logs/smoke"
 cf workers versions create --prebuilt --mode production --tag "git-$EXPECTED_SHA" 2>&1 | tee "$upload_log"
 version=$(sed -nE 's/.*Worker Version ID: ([0-9a-f-]{36}).*/\1/p' "$upload_log")
 test -n "$version"
 test "$(git ls-remote https://git.gapul.net/gapul/gapul.net.git refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
 deploy_version "$version"
-if ! node scripts/check-workers.mjs https://gapul.net; then
-  deploy_version "$previous"
-  exit 1
-fi
+
+# The public hostname can still serve the previous version just after deployment.
+deadline=$((SECONDS + 75))
+until node scripts/check-workers.mjs https://gapul.net > "$smoke_log" 2>&1; do
+  if (( SECONDS >= deadline )); then
+    cat "$smoke_log" >&2
+    deploy_version "$previous"
+    exit 1
+  fi
+  sleep 5
+done
+cat "$smoke_log"
