@@ -14,33 +14,34 @@ const works = (await getCollection('works')).sort(
 
 {works.length > 0 ? (
   <ul>
-    {works.map(({ data }) => (
-      <li>
-        {data.image && (
-          <img
-            src={data.image.src}
-            width={data.image.width}
-            height={data.image.height}
-            alt={data.imageAlt ?? data.title}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
-        {data.url ?? data.repo ? (
-          <a href={data.url ?? data.repo} target="_blank" rel="noopener">
-            {data.title}
-          </a>
-        ) : (
-          <span>{data.title}</span>
-        )}
-        <p class="description">
-          {locale === 'en' ? (data.descriptionEn ?? data.description) : data.description}
-        </p>
-        {data.tags.length > 0 && (
-          <p class="tags">{data.tags.join(' · ')}</p>
-        )}
-      </li>
-    ))}
+    {works.map(({ data }) => {
+      const description = locale === 'en' ? (data.descriptionEn ?? data.description) : data.description;
+      return (
+        <li>
+          {data.image && (
+            <img
+              src={data.image.src}
+              width={data.image.width}
+              height={data.image.height}
+              alt={data.imageAlt ?? data.title}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          {data.url ?? data.repo ? (
+            <a href={data.url ?? data.repo} target="_blank" rel="noopener">
+              {data.title}
+            </a>
+          ) : (
+            <span>{data.title}</span>
+          )}
+          {description && <p class="description">{description}</p>}
+          {data.tags.length > 0 && (
+            <p class="tags">{data.tags.join(' · ')}</p>
+          )}
+        </li>
+      );
+    })}
   </ul>
 ) : (
   <p class="empty">{locale === 'en' ? 'Coming soon.' : '準備中。'}</p>

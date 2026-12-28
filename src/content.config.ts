@@ -17,7 +17,7 @@ const works = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/works' }),
   schema: ({ image }) => z.object({
     title: z.string(),
-    description: z.string(),
+    description: z.string().optional(),
     descriptionEn: z.string().optional(),
     tags: z.array(z.string()).default([]),
     repo: z.string().url().optional(),
