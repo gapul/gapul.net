@@ -27,6 +27,11 @@ const works = defineCollection({
     // Served as-is (no sharp), so pre-resize to ~1200px wide.
     image: image().optional(),
     imageAlt: z.string().optional(),
+    imageCredit: z.object({
+      ja: z.string(),
+      en: z.string(),
+      url: z.string().url(),
+    }).optional(),
     order: z.number().default(99),
   }),
 });
