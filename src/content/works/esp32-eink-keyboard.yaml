@@ -1,0 +1,8 @@
+title: "キーボード用電子ペーパーディスプレイ / E-Ink Display for Keyboards"
+date: "2026-02"
+description: "PCとUSBシリアルで通信し、レイヤーを切り替えるとESP32で制御する1.54インチの電子ペーパーに現在のキーボードレイヤー名を表示します。コマンドで時計や任意のテキストに表示を切り替えられるほか、3Dプリントできるケースも設計しました。"
+descriptionEn: "It communicates with a PC over USB serial and shows the current keyboard layer name on an ESP32-controlled 1.54-inch e-paper screen whenever the layer changes. A command can switch the display to show the clock or custom text, and I designed a 3D-printable enclosure for the unit."
+tags: [ESP32, E-Paper, Hardware]
+image: ../../assets/works/esp32-eink-keyboard.webp
+imageAlt: "表示窓のあるカバーと底面パーツを並べたケースのCAD画像"
+order: 5
