@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import type { Locale } from '../lib/i18n';
+import { getWorksNewestFirst } from '../lib/works';
 import WorkContent from './WorkContent.astro';
 
 interface Props {
@@ -8,9 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const works = (await getCollection('works')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const works = await getWorksNewestFirst();
 ---
 
 {works.length > 0 ? (

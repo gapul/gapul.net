@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import { formatDateJST } from '../lib/date';
 import { STRINGS } from '../lib/i18n';
 import { LINKS, RSS, SITE, fingerprintGroups } from '../lib/site';
+import { getWorksNewestFirst } from '../lib/works';
 
 const ESC = '\u001b[';
 const R = `${ESC}0m`;
@@ -29,7 +30,7 @@ const DOT = ['   ', '   ', '   ', '   ', '██╗', '╚═╝'];
 
 export const GET: APIRoute = async () => {
   const t = STRINGS.ja;
-  const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+  const works = await getWorksNewestFirst();
   const posts = (await getCollection('blog', ({ data }) => !data.draft))
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
     .slice(0, 3);

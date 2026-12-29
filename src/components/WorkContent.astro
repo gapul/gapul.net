@@ -87,6 +87,12 @@ const Heading = detail ? 'h1' : 'h2';
     border-radius: 0.25rem;
   }
 
+  .work-content:not(.detail) img {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: color-mix(in oklab, var(--color-paper) 4%, var(--color-ink));
+  }
+
   figcaption,
   time,
   .description,

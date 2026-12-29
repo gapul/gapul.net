@@ -15,12 +15,13 @@
 //   publish: true
 //   type: work
 //   title: 作品名          # 省略時はファイル名
+//   date: "2026-07"         # 省略可。年・年月・年月日のいずれか
 //   description: 一言説明   # 必須
 //   descriptionEn: 英語説明 # 省略可
 //   tags: [Unity, VRM]     # 省略可
 //   repo: https://github.com/...  # 省略可
 //   url: https://...        # 省略可(デモ等。repoより優先)
-//   order: 1                # 省略可(表示順)
+//   order: 1                # 省略可。日付が同じ場合の表示順
 //   ノート本文はサイトには出ない(メモ欄として自由に使える)
 //
 // 変換(ブログのみ):
@@ -181,6 +182,7 @@ await mkdir(WORKS_DIR, { recursive: true });
 for (const work of works) {
   const lines = work.raw.filter((line) => WORK_KEYS.test(line));
   if (!work.fm.title) lines.unshift(`title: ${yamlQuote(work.base)}`);
+  if (work.fm.date) lines.push(`date: ${yamlQuote(work.fm.date)}`);
   const yaml = `# generated-from: obsidian\n${lines.join('\n')}\n`;
   await writeFile(path.join(WORKS_DIR, `${work.slug}.yaml`), yaml);
   console.log(`work: ${work.slug} ← ${path.relative(VAULT, work.file)}`);
