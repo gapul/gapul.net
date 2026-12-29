@@ -1,0 +1,9 @@
+title: "Keystats"
+date: "2026-07-13"
+description: "キー入力をキーボードのヒートマップで可視化し、アプリ別や時間帯別の内訳を確認できるmacOSのメニューバーアプリです。どのキーをどのアプリで何時に押したかを集計して統計として記録し、日々のタイピング傾向を振り返れます。"
+descriptionEn: "A macOS menu bar app that visualizes keystrokes as a keyboard heatmap with breakdowns by app and time of day. It aggregates which keys are pressed by app and hour, keeping counts and statistics to help you review daily typing habits."
+tags: [macOS, Swift, Data Visualization]
+repo: https://github.com/gapul/keystats
+image: ../../assets/works/keystats.webp
+imageAlt: "白いAキーを描いたKeystatsのアプリアイコン"
+order: 6
