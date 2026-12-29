@@ -4,5 +4,5 @@ description: "PCとUSBシリアルで通信し、レイヤーを切り替える�
 descriptionEn: "It communicates with a PC over USB serial and shows the current keyboard layer name on an ESP32-controlled 1.54-inch e-paper screen whenever the layer changes. A command can switch the display to show the clock or custom text, and I designed a 3D-printable enclosure for the unit."
 tags: [ESP32, E-Paper, Hardware]
 image: ../../assets/works/esp32-eink-keyboard.webp
-imageAlt: "表示窓のあるカバーと底面パーツを並べたケースのCAD画像"
+imageAlt: "白いキーボードに取り付けた電子ペーパーの試作機"
 order: 5
