@@ -4,5 +4,5 @@ description: "カメラのライブ映像をアスキーアートに変換する
 descriptionEn: "An iPhone app that converts the live camera view into ASCII art. You can adjust the density and detail, choose between light and dark Rosé Pine colors, and save still images as PNG."
 tags: [iOS, Swift, Metal]
 image: ../../assets/works/ascii-cam.webp
-imageAlt: "暗い背景に明るい色とピンクのASCII文字で円を描いたASCII Camのアプリアイコン"
+imageAlt: "サンプル写真をASCII文字に変換したプレビューと下部の調整スライダーを表示するASCII Camの画面"
 order: 7
