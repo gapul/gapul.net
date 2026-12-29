@@ -5,5 +5,5 @@ descriptionEn: "A macOS menu bar app that visualizes keystrokes as a keyboard he
 tags: [macOS, Swift, Data Visualization]
 repo: https://github.com/gapul/keystats
 image: ../../assets/works/keystats.webp
-imageAlt: "白いAキーを描いたKeystatsのアプリアイコン"
+imageAlt: "サンプルデータと色分けされたキーボードヒートマップを表示するmacOS版Keystatsのダッシュボード画面"
 order: 6
