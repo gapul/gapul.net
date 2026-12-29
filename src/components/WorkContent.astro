@@ -13,6 +13,8 @@ const { work, locale, detail = false } = Astro.props;
 const { data } = work;
 const description = locale === 'en' ? (data.descriptionEn ?? data.description) : data.description;
 const Heading = detail ? 'h1' : 'h2';
+const portraitAppThumbnail = !detail && data.image && data.image.height > data.image.width
+  && data.tags.some((tag) => tag === 'iOS' || tag === 'Android');
 ---
 
 <div class:list={['work-content', { detail }]}>
@@ -26,14 +28,20 @@ const Heading = detail ? 'h1' : 'h2';
   </header>
   {data.image && (
     <figure>
-      <img
-        src={data.image.src}
-        width={data.image.width}
-        height={data.image.height}
-        alt={data.imageAlt ?? data.title}
-        loading={detail ? 'eager' : 'lazy'}
-        decoding="async"
-      />
+      <div class:list={['image-frame', { thumbnail: !detail }]}>
+        {portraitAppThumbnail && (
+          <img class="thumbnail-backdrop" src={data.image.src} alt="" loading="lazy" decoding="async" />
+        )}
+        <img
+          class:list={{ 'portrait-preview': portraitAppThumbnail }}
+          src={data.image.src}
+          width={data.image.width}
+          height={data.image.height}
+          alt={data.imageAlt ?? data.title}
+          loading={detail ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </div>
       {data.imageCredit && (
         <figcaption>
           <a href={data.imageCredit.url}>{data.imageCredit[locale]}</a>
@@ -81,15 +89,35 @@ const Heading = detail ? 'h1' : 'h2';
     order: -1;
   }
 
-  img {
-    width: 100%;
+  .image-frame {
     border: 1px solid color-mix(in oklab, var(--color-muted) 30%, transparent);
     border-radius: 0.25rem;
+    overflow: hidden;
   }
 
-  .work-content:not(.detail) img {
+  .image-frame img {
+    width: 100%;
+  }
+
+  .thumbnail {
+    position: relative;
     aspect-ratio: 16 / 9;
+  }
+
+  .thumbnail img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
     object-fit: cover;
+  }
+
+  .thumbnail .portrait-preview {
+    object-fit: contain;
+  }
+
+  .thumbnail-backdrop {
+    filter: blur(18px) brightness(0.78);
+    transform: scale(1.3);
   }
 
   figcaption,
