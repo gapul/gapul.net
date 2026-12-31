@@ -32,6 +32,10 @@ const works = defineCollection({
       en: z.string(),
       url: z.string().url(),
     }).optional(),
+    gallery: z.array(z.object({
+      image: image(),
+      alt: z.object({ ja: z.string(), en: z.string() }),
+    })).default([]),
     order: z.number().default(99),
   }),
 });

@@ -1,0 +1,13 @@
+title: みゃクドウするキカイ
+date: "2026-11"
+description: "人の心拍を合図に計算が進む体験型インスタレーション。尻尾の聴診器を胸に当てると、心拍に合わせて目のセルオートマトンが1世代ずつ進み、口から計算した円周率の桁を紙に印字する。2026年の駒場祭に向けて制作し、身体の拍動と機械のクロックから人と機械の境界を問う。"
+descriptionEn: "An interactive installation where a human heartbeat signals each step of machine computation. When a viewer places the stethoscope on its tail against their chest, the cellular automaton in the eyes advances one generation per beat and the mouth prints calculated digits of pi on paper. Created for the 2026 Komaba Festival, it explores the boundary between humans and machines through bodily heartbeats and computer clocks."
+tags: [Installation, Hardware]
+url: https://www.komabasai.net/77/project/285/
+image: ../../assets/works/myakudo-suru-kikai.webp
+imageAlt: "展示台の上の白い「みゃクドウするキカイ」。目元の画面に小さな光が並び、手前に聴診器、横に円周率を印字した紙がある。"
+gallery:
+  - image: ../../assets/works/myakudo-suru-kikai-display.webp
+    alt:
+      ja: "緑色のセルオートマトンが目の画面に表示された白い筐体と、その手前に置かれた聴診器。"
+      en: "A white enclosure displaying a green cellular automaton on its eye-like screen, with a stethoscope placed in the foreground."

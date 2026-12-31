@@ -50,6 +50,18 @@ const portraitAppThumbnail = !detail && data.image && data.image.height > data.i
     </figure>
   )}
   {description && <p class="description">{description}</p>}
+  {detail && data.gallery.map(({ image, alt }) => (
+    <figure class="image-frame gallery-image">
+      <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={alt[locale]}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  ))}
   {data.tags.length > 0 && (
     <p class="tags">{data.tags.join(' · ')}</p>
   )}
@@ -97,6 +109,10 @@ const portraitAppThumbnail = !detail && data.image && data.image.height > data.i
 
   .image-frame img {
     width: 100%;
+  }
+
+  .gallery-image {
+    margin-top: 1rem;
   }
 
   .thumbnail {
