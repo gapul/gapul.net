@@ -28,6 +28,11 @@ const strings = STRINGS[locale];
   <article class="page-column">
     <p class="back"><a href={workPath(locale)}>← {strings.workBack}</a></p>
     <WorkContent work={work} locale={locale} detail />
+    {data.playUrl && (
+      <p class="source">
+        <a href={data.playUrl} target="_blank" rel="noopener">{strings.workPlay} ↗</a>
+      </p>
+    )}
     {source && (
       <p class="source">
         <a href={source} target="_blank" rel="noopener">{strings.workSource} ↗</a>

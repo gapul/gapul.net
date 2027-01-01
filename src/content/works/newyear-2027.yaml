@@ -1,0 +1,9 @@
+title: "New Year 2027"
+description: "年越し前に席を外すエンジニアがAIに残りの作業を任せると、年賀状ができあがる71秒のターミナルアニメーション。Unicodeの点字で描き、ブラウザで再生できる。"
+descriptionEn: "A 71-second terminal animation where an engineer steps away before the New Year and leaves the rest of their work to an AI, resulting in a New Year's card. Drawn in Unicode braille and playable in the browser."
+imageAlt: "暗い背景にドットで描いた赤い初日の出と水面の反射、白い羊たち"
+date: "2027-01-01"
+tags: [Rust, SSH, Unicode]
+image: ../../assets/works/newyear-2027.png
+playUrl: https://newyear.gapul.net/2027
+repo: https://github.com/gapul/nenga-2027

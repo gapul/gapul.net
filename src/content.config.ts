@@ -22,6 +22,7 @@ const works = defineCollection({
     descriptionEn: z.string().optional(),
     tags: z.array(z.string()).default([]),
     repo: z.string().url().optional(),
+    playUrl: z.string().url().optional(),
     url: z.string().url().optional(),
     // Path relative to the yaml file, e.g. ../../assets/works/foo.webp.
     // Served as-is (no sharp), so pre-resize to ~1200px wide.
